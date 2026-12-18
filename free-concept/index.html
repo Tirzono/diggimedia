@@ -296,6 +296,7 @@
         input[type="file"] { font: inherit; max-width: 100%; }
         .check { display: flex; gap: 0.6rem; align-items: flex-start; }
         .check input { margin-top: 0.35rem; accent-color: var(--gold-dark); }
+        .turnstile { margin-top: 1.25rem; min-height: 0; }
         .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
         .status { margin: 1.25rem 0 0; padding: 0; }
@@ -545,6 +546,8 @@
                             We won't share them or add you to a mailing list.</label>
                         </div>
 
+                        <div id="turnstile" class="turnstile"></div>
+
                         <div class="actions" style="margin-top:1.75rem">
                             <button class="button" type="submit" id="submit">Send my brief</button>
                         </div>
@@ -619,6 +622,21 @@
             link.href = 'mailto:' + contactEmail;
             link.textContent = contactEmail;
             document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+
+        // Turnstile keeps bots off the form. The site key comes from the server,
+        // and without one the form works without the check.
+        (function () {
+            fetch('/api/concept').then(function (r) { return r.json(); }).then(function (data) {
+                if (!data.turnstileSitekey) return;
+                window.onTurnstileLoad = function () {
+                    window.turnstile.render('#turnstile', { sitekey: data.turnstileSitekey, theme: 'light' });
+                };
+                var script = document.createElement('script');
+                script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+                script.async = true;
+                document.head.appendChild(script);
+            }).catch(function () {});
         })();
 
         // Sends the brief without leaving the page. If that fails, offers the
@@ -708,12 +726,14 @@
                     });
                 }).then(function () {
                     form.hidden = true;
+                    form.reset();
                     done.hidden = false;
                     done.focus();
                 }).catch(function (data) {
                     var message = (data && data.error) || 'Sorry, something went wrong sending your brief.';
                     fail(message, !(data && data.field));
                     if (data && data.field && form.elements[data.field]) form.elements[data.field].focus();
+                    if (window.turnstile) window.turnstile.reset('#turnstile');
                 }).then(function () {
                     button.disabled = false;
                     button.textContent = 'Send my brief';

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefs – Diggi Media admin</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#d4af13">
+    <style>
+        :root {
+            --gold: #d4af13;
+            --gold-dark: #a8890a;
+            --ink: #2b2b2b;
+            --grey: #424242;
+            --muted: #6b6b6b;
+            --paper: #fffdf6;
+            --line: #ece6d2;
+            --soft: #fbf3d0;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+            color: var(--ink);
+            background: var(--paper);
+        }
+        .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        h1 { font-size: 1.6rem; color: var(--grey); margin: 0; }
+        .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1.25rem 0; }
+        .filters button, .actions button, .actions a, select {
+            font: inherit;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid #d9d2bb;
+            border-radius: 999px;
+            background: #fff;
+            color: inherit;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .filters button[aria-pressed="true"] { background: var(--soft); border-color: var(--gold-dark); font-weight: 600; }
+        .brief {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+        .brief > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1rem 1.25rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .brief > summary::-webkit-details-marker { display: none; }
+        .brief .who { font-weight: 700; color: var(--grey); }
+        .brief .when { color: var(--muted); font-size: 0.9rem; }
+        .tag {
+            margin-left: auto;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            background: #eee;
+        }
+        .tag.new { background: var(--soft); color: var(--gold-dark); }
+        .tag.won { background: #dcf1dc; color: #22652a; }
+        .tag.lost, .tag.spam { background: #f1e1e1; color: #8a2a2a; }
+        .body { padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--line); }
+        dl { margin: 1rem 0; display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 1rem; }
+        dt { color: var(--muted); font-size: 0.9rem; }
+        dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+        @media (max-width: 36rem) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 0.5rem; } }
+        .files { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .files a { display: block; border: 1px solid var(--line); border-radius: 0.6rem; overflow: hidden; font-size: 0.85rem; }
+        .files img { display: block; width: 8rem; height: 8rem; object-fit: cover; }
+        .files span { display: block; padding: 0.3rem 0.5rem; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        textarea {
+            width: 100%;
+            min-height: 4.5rem;
+            font: inherit;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #d9d2bb;
+            border-radius: 0.6rem;
+            background: var(--paper);
+        }
+        .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.75rem; }
+        .actions .primary { background: var(--grey); color: #fff; border-color: var(--grey); }
+        .actions .danger { color: #8a2a2a; margin-left: auto; }
+        .empty, .error { color: var(--muted); text-align: center; padding: 3rem 0; }
+        .saved { color: var(--muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Free concept briefs</h1>
+            <a href="/free-concept/">Open the form &rarr;</a>
+        </header>
+        <div class="filters" id="filters" role="group" aria-label="Show"></div>
+        <div id="list"><p class="empty">Loading…</p></div>
+    </div>
+
+    <script>
+        var briefs = [], statuses = [], filter = 'open';
+        var labels = {
+            phone: 'Phone', about: 'What the business does', content: 'What should be on the website',
+            size: 'Size', style: 'Look and feel', links: 'Links', domain: 'Has a domain name'
+        };
+        var list = document.getElementById('list');
+
+        function el(tag, attrs, children) {
+            var node = document.createElement(tag);
+            Object.keys(attrs || {}).forEach(function (key) {
+                if (key === 'text') node.textContent = attrs[key];
+                else node.setAttribute(key, attrs[key]);
+            });
+            (children || []).forEach(function (child) { if (child) node.appendChild(child); });
+            return node;
+        }
+
+        function api(path, options) {
+            return fetch('/admin/api/' + path, options).then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                return response.json();
+            });
+        }
+
+        function shown(brief) {
+            if (filter === 'open') return ['new', 'working', 'concept sent'].indexOf(brief.status) >= 0;
+            if (filter === 'all') return true;
+            return brief.status === filter;
+        }
+
+        function renderFilters() {
+            var box = document.getElementById('filters');
+            box.textContent = '';
+            ['open'].concat(statuses, ['all']).forEach(function (name) {
+                var count = briefs.filter(function (b) {
+                    return name === 'all' || (name === 'open' ? ['new', 'working', 'concept sent'].indexOf(b.status) >= 0 : b.status === name);
+                }).length;
+                var button = el('button', { type: 'button', 'aria-pressed': String(filter === name), text: name + ' (' + count + ')' });
+                button.addEventListener('click', function () { filter = name; render(); });
+                box.appendChild(button);
+            });
+        }
+
+        function renderBrief(brief) {
+            var when = new Date(brief.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+            var details = el('details', { class: 'brief' }, [
+                el('summary', {}, [
+                    el('span', { class: 'who', text: brief.business }),
+                    el('span', { text: brief.name }),
+                    el('span', { class: 'when', text: when }),
+                    el('span', { class: 'tag ' + brief.status.replace(' ', '-'), text: brief.status })
+                ])
+            ]);
+            var dl = el('dl');
+            dl.appendChild(el('dt', { text: 'Email' }));
+            dl.appendChild(el('dd', {}, [el('a', { href: 'mailto:' + brief.email, text: brief.email })]));
+            Object.keys(labels).forEach(function (key) {
+                if (!brief[key]) return;
+                dl.appendChild(el('dt', { text: labels[key] }));
+                dl.appendChild(el('dd', { text: brief[key] }));
+            });
+            var body = el('div', { class: 'body' }, [dl]);
+            if (brief.files.length) {
+                var files = el('div', { class: 'files' });
+                brief.files.forEach(function (file) {
+                    var href = '/admin/files/' + file.key.split('/').map(encodeURIComponent).join('/');
+                    files.appendChild(el('a', { href: href, target: '_blank', rel: 'noopener' }, [
+                        file.type.indexOf('image/') === 0 ? el('img', { src: href, alt: '', loading: 'lazy' }) : null,
+                        el('span', { text: file.name })
+                    ]));
+                });
+                body.appendChild(files);
+            }
+
+            var notes = el('textarea', { 'aria-label': 'Notes', placeholder: 'Notes, the concept link, the price agreed…' });
+            notes.value = brief.notes || '';
+            var saved = el('span', { class: 'saved' });
+            var select = el('select', { 'aria-label': 'Status' });
+            statuses.forEach(function (s) {
+                var option = el('option', { value: s, text: s });
+                if (s === brief.status) option.selected = true;
+                select.appendChild(option);
+            });
+            var save = el('button', { type: 'button', class: 'primary', text: 'Save' });
+            save.addEventListener('click', function () {
+                saved.textContent = 'Saving…';
+                api('briefs/' + encodeURIComponent(brief.id), {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: select.value, notes: notes.value })
+                }).then(function () {
+                    brief.status = select.value;
+                    brief.notes = notes.value;
+                    saved.textContent = 'Saved';
+                    renderFilters();
+                    details.querySelector('.tag').className = 'tag ' + brief.status.replace(' ', '-');
+                    details.querySelector('.tag').textContent = brief.status;
+                }).catch(function () { saved.textContent = 'Could not save'; });
+            });
+            var reply = el('a', {
+                href: 'mailto:' + brief.email + '?subject=' + encodeURIComponent('Your free website concept for ' + brief.business),
+                text: 'Reply by email'
+            });
+            var remove = el('button', { type: 'button', class: 'danger', text: 'Delete' });
+            remove.addEventListener('click', function () {
+                if (remove.dataset.armed !== 'yes') {
+                    remove.dataset.armed = 'yes';
+                    remove.textContent = 'Click again to delete';
+                    return;
+                }
+                api('briefs/' + encodeURIComponent(brief.id), { method: 'DELETE' }).then(function () {
+                    briefs = briefs.filter(function (b) { return b !== brief; });
+                    render();
+                }).catch(function () { remove.textContent = 'Could not delete'; });
+            });
+            body.appendChild(notes);
+            body.appendChild(el('div', { class: 'actions' }, [select, save, reply, saved, remove]));
+            details.appendChild(body);
+            return details;
+        }
+
+        function render() {
+            renderFilters();
+            list.textContent = '';
+            var visible = briefs.filter(shown);
+            if (!visible.length) {
+                list.appendChild(el('p', { class: 'empty', text: 'No briefs here.' }));
+                return;
+            }
+            visible.forEach(function (brief) { list.appendChild(renderBrief(brief)); });
+        }
+
+        api('briefs').then(function (data) {
+            briefs = data.briefs;
+            statuses = data.statuses;
+            render();
+        }).catch(function (error) {
+            list.textContent = '';
+            list.appendChild(el('p', { class: 'error', text: 'Could not load the briefs (' + error.message + ').' }));
+        });
+    </script>
+</body>
+</html>
