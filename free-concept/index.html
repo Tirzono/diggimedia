@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free website concept – Diggi Media</title>
+    <meta name="description" content="Tell us about your business and we will design a website concept for you, free. Like it? Have it live from £149, hosting included.">
+    <meta name="theme-color" content="#d4af13">
+    <meta property="og:title" content="Get a free website concept from Diggi Media">
+    <meta property="og:description" content="Tell us about your business and we will design a website concept for you, free. Only pay if you want to keep it.">
+    <meta property="og:image" content="/logo.png">
+    <style>
+        :root {
+            --gold: #d4af13;
+            --gold-dark: #a8890a;
+            --ink: #2b2b2b;
+            --grey: #424242;
+            --muted: #6b6b6b;
+            --paper: #fffdf6;
+            --line: #ece6d2;
+            --soft: #fbf3d0;
+            --error: #b3261e;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background-color: var(--paper);
+            overflow-x: hidden;
+        }
+        a { color: inherit; }
+        .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+        .narrow { max-width: 44rem; }
+
+        /* Top bar */
+        .bar { padding: 1.25rem 0; }
+        .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .bar img { width: 5.5rem; height: auto; display: block; }
+        .bar a.back { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+        .bar a.back:hover, .bar a.back:focus-visible { color: var(--gold-dark); }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 3.5rem 0 4.5rem;
+            isolation: isolate;
+        }
+        .glows {
+            position: absolute;
+            inset: -6rem 0 0;
+            z-index: -1;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+            mask-image: linear-gradient(to bottom, #000 60%, transparent);
+        }
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.5;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .glow.one { width: 30rem; height: 30rem; background: #f3dc6b; top: -6rem; left: -10rem; }
+        .glow.two { width: 24rem; height: 24rem; background: #ffe9a8; top: 4rem; right: -8rem; animation-duration: 22s; }
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(4rem, 2rem) scale(1.1); }
+            100% { transform: translate(-3rem, 3rem) scale(0.95); }
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(1.5rem); }
+            to { opacity: 1; transform: none; }
+        }
+        .pill {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e3d49a;
+            color: var(--gold-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            animation: rise 1s ease-out both;
+        }
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin: 1.25rem auto 1rem;
+            max-width: 46rem;
+            color: var(--grey);
+            animation: rise 1s 0.1s ease-out both;
+        }
+        h1 em {
+            font-style: normal;
+            color: var(--gold-dark);
+        }
+        .intro {
+            max-width: 38rem;
+            margin: 0 auto 2.25rem;
+            font-size: 1.15rem;
+            color: var(--muted);
+            animation: rise 1s 0.2s ease-out both;
+        }
+        .button {
+            display: inline-block;
+            padding: 0.85rem 1.75rem;
+            border: 0;
+            border-radius: 999px;
+            background: var(--grey);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 0.5rem 1.5rem rgba(66, 66, 66, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+        .button:hover, .button:focus-visible {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 0.75rem 2rem rgba(168, 137, 10, 0.35);
+        }
+        .button[disabled] { opacity: 0.6; cursor: progress; transform: none; }
+        .hero .button { animation: rise 1s 0.3s ease-out both; }
+        .reassure {
+            margin: 1rem 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            animation: rise 1s 0.4s ease-out both;
+        }
+
+        section { padding: 4rem 0; }
+        .eyebrow {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: clamp(1.6rem, 4vw, 2.3rem);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+            margin: 0 0 1rem;
+            color: var(--grey);
+        }
+        .lead { color: var(--muted); max-width: 40rem; margin: 0 0 2.5rem; }
+        h3 { font-size: 1.15rem; margin: 0 0 0.4rem; color: var(--grey); }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+            gap: 1.25rem;
+            counter-reset: step;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .steps li {
+            position: relative;
+            padding: 1.75rem 1.5rem 1.5rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 1.25rem;
+        }
+        .steps li::before {
+            counter-increment: step;
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 2.4rem;
+            height: 2.4rem;
+            margin-bottom: 1rem;
+            border-radius: 0.8rem;
+            background: var(--soft);
+            color: var(--gold-dark);
+            font-weight: 800;
+        }
+        .steps p, .card p { margin: 0; color: var(--muted); }
+
+        /* What's in, what's not */
+        .split {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            padding: 1.75rem 1.5rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 1.25rem;
+        }
+        .ticks { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+        .ticks li { position: relative; padding-left: 1.75rem; margin: 0.45rem 0; color: var(--muted); }
+        .ticks li::before {
+            content: "";
+            position: absolute;
+            left: 0.15rem;
+            top: 0.35rem;
+            width: 0.85rem;
+            height: 0.5rem;
+            border-left: 2.5px solid var(--gold-dark);
+            border-bottom: 2.5px solid var(--gold-dark);
+            transform: rotate(-45deg);
+        }
+        .ticks.no li::before {
+            width: 0.85rem;
+            height: 0;
+            top: 0.75rem;
+            border-left: 0;
+            border-bottom: 2.5px solid #bbb;
+            transform: none;
+        }
+
+        /* Prices */
+        .prices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+            gap: 1.25rem;
+            max-width: 46rem;
+        }
+        .price { text-align: left; }
+        .price .amount {
+            display: block;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--grey);
+            margin: 0.25rem 0 0.5rem;
+        }
+        .price .amount small { font-size: 0.95rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+        .price.featured { border-color: #e3d49a; box-shadow: 0 1rem 2.5rem rgba(168, 137, 10, 0.12); }
+        .fine { color: var(--muted); font-size: 0.9rem; margin: 1.25rem 0 0; max-width: 46rem; }
+
+        /* Form */
+        .form-wrap {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 1.75rem;
+            padding: 2.5rem 1.5rem;
+            box-shadow: 0 1.5rem 3rem rgba(66, 66, 66, 0.06);
+        }
+        @media (min-width: 40rem) { .form-wrap { padding: 3rem; } }
+        fieldset { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
+        legend {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--grey);
+            margin-bottom: 1rem;
+            padding: 0;
+        }
+        .grid { display: grid; gap: 1.1rem; }
+        @media (min-width: 40rem) { .grid.two { grid-template-columns: 1fr 1fr; } }
+        .field label, .field .label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+        .field .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-top: -0.2rem; margin-bottom: 0.45rem; }
+        .optional { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea, select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #d9d2bb;
+            border-radius: 0.75rem;
+            background: var(--paper);
+            font: inherit;
+            color: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        textarea { min-height: 7.5rem; resize: vertical; }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 19, 0.25);
+        }
+        .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .choice input { position: absolute; opacity: 0; pointer-events: none; }
+        .choice span {
+            display: inline-block;
+            padding: 0.55rem 1rem;
+            border: 1px solid #d9d2bb;
+            border-radius: 999px;
+            background: var(--paper);
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .choice input:checked + span { background: var(--soft); border-color: var(--gold-dark); font-weight: 600; }
+        .choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(212, 175, 19, 0.35); }
+        input[type="file"] { font: inherit; max-width: 100%; }
+        .check { display: flex; gap: 0.6rem; align-items: flex-start; }
+        .check input { margin-top: 0.35rem; accent-color: var(--gold-dark); }
+        .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+        .status { margin: 1.25rem 0 0; padding: 0; }
+        .status:empty { display: none; }
+        .status.error { color: var(--error); }
+        .status a { font-weight: 600; }
+        .done {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .done .tick {
+            display: grid;
+            place-items: center;
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            background: var(--soft);
+            color: var(--gold-dark);
+        }
+        .done p { color: var(--muted); max-width: 32rem; margin: 0 auto; }
+
+        /* FAQ */
+        details {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        summary { cursor: pointer; font-weight: 600; color: var(--grey); }
+        details p { color: var(--muted); margin: 0.75rem 0 0; }
+
+        footer {
+            padding: 2rem 1.25rem 2.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .js .reveal.shown { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+            .js .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bar">
+        <div class="wrap">
+            <a href="/"><img src="/logo.png" alt="Diggi Media" width="400" height="324"></a>
+            <a class="back" href="/">&larr; diggimedia</a>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="glows" aria-hidden="true">
+            <div class="glow one"></div>
+            <div class="glow two"></div>
+        </div>
+        <div class="wrap">
+            <span class="pill">Free, no strings attached</span>
+            <h1>Tell us about your business. We'll design your website <em>for free</em>.</h1>
+            <p class="intro">Building a website has never been easier, if you know where to start.
+            Tell us what you do and what you have in mind, and we will send you a concept of your
+            new website. Love it? Have it live from £149. Not for you? No problem, you owe us nothing.</p>
+            <a class="button" href="#brief">Get my free concept</a>
+            <p class="reassure">No payment details. No obligation. Usually back within a week.</p>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="wrap">
+                <span class="eyebrow">How it works</span>
+                <h2>From a few lines to a live website</h2>
+                <p class="lead">The old way meant meetings, mood boards and a quote before you saw anything.
+                Today we can show you first and talk money later.</p>
+                <ol class="steps">
+                    <li class="reveal">
+                        <h3>Tell us what you need</h3>
+                        <p>Fill in the short form below: what your business does, what the site should say,
+                        and anything you like the look of.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>We design your concept</h3>
+                        <p>We turn your brief into a real, working web page, made for your business.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Have a look, for free</h3>
+                        <p>We send you a link to your concept so you can try it on your phone and computer.
+                        Want something changed? Just tell us.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Keep it, or don't</h3>
+                        <p>Happy with it? Pay a one-off price and we put it live on your own domain.
+                        If not, that's the end of it.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <span class="eyebrow">What you get</span>
+                <h2>A simple, good-looking site that just works</h2>
+                <p class="lead">This is for a business card on the web: a clear page that tells people who you are,
+                what you offer and how to reach you. Quick to make, quick to load and nothing to maintain.</p>
+                <div class="split">
+                    <div class="card reveal">
+                        <h3>Included</h3>
+                        <ul class="ticks">
+                            <li>A design made for your business, in your colours</li>
+                            <li>Works on phones, tablets and computers</li>
+                            <li>Your services, story, photos, opening hours and map</li>
+                            <li>Buttons to call, email, WhatsApp, book or follow you</li>
+                            <li>Fast, secure hosting with HTTPS</li>
+                            <li>Set up on your own domain name</li>
+                        </ul>
+                    </div>
+                    <div class="card reveal">
+                        <h3>Not included</h3>
+                        <ul class="ticks no">
+                            <li>The domain name itself (we can help you get one)</li>
+                            <li>Pages you edit yourself, blogs or a CMS</li>
+                            <li>Web shops, payments, logins or member areas</li>
+                            <li>Forms that store data or booking systems (we link to yours)</li>
+                            <li>Email accounts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <span class="eyebrow">Prices</span>
+                <h2>Only pay if you want to keep it</h2>
+                <p class="lead">The concept is free. If you would like it live, it is a one-off price, with no monthly fees.</p>
+                <div class="prices">
+                    <div class="card price reveal">
+                        <h3>One page</h3>
+                        <span class="amount">£149 <small>one-off</small></span>
+                        <p>A single landing page with everything on it: who you are, what you offer and how to get in touch.</p>
+                    </div>
+                    <div class="card price featured reveal">
+                        <h3>Small site</h3>
+                        <span class="amount">£249 <small>one-off</small></span>
+                        <p>Up to five pages, for example home, services, about, gallery and contact.</p>
+                    </div>
+                </div>
+                <p class="fine">Prices include putting your site live and hosting it. Domain name not included.
+                Changes after launch, or something bigger than the above? Just ask and we will tell you the price up front.</p>
+            </div>
+        </section>
+
+        <section id="brief">
+            <div class="wrap narrow">
+                <span class="eyebrow">Your free concept</span>
+                <h2>Tell us about your website</h2>
+                <p class="lead">A few lines is enough to get started. The more you tell us, the closer our first concept will be.</p>
+
+                <div class="form-wrap">
+                    <form id="concept-form" action="/api/concept" method="post" enctype="multipart/form-data" novalidate>
+                        <fieldset>
+                            <legend>About you</legend>
+                            <div class="grid two">
+                                <div class="field">
+                                    <label for="name">Your name</label>
+                                    <input type="text" id="name" name="name" autocomplete="name" required maxlength="120">
+                                </div>
+                                <div class="field">
+                                    <label for="business">Business name</label>
+                                    <input type="text" id="business" name="business" autocomplete="organization" required maxlength="160">
+                                </div>
+                                <div class="field">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" autocomplete="email" required maxlength="200">
+                                </div>
+                                <div class="field">
+                                    <label for="phone">Phone <span class="optional">(optional)</span></label>
+                                    <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Your website</legend>
+                            <div class="grid">
+                                <div class="field">
+                                    <label for="about">What does your business do?</label>
+                                    <span class="hint" id="about-hint">Who are your customers, and where do you work?</span>
+                                    <textarea id="about" name="about" aria-describedby="about-hint" required maxlength="4000"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label for="content">What should be on the website?</label>
+                                    <span class="hint" id="content-hint">For example your services and prices, opening hours, an area you cover, photos of your work, reviews, a booking link.</span>
+                                    <textarea id="content" name="content" aria-describedby="content-hint" required maxlength="6000"></textarea>
+                                </div>
+                                <div class="field" role="radiogroup" aria-labelledby="size-label">
+                                    <span class="label" id="size-label">How big?</span>
+                                    <div class="choices">
+                                        <label class="choice"><input type="radio" name="size" value="One page"><span>One page</span></label>
+                                        <label class="choice"><input type="radio" name="size" value="A few pages"><span>A few pages</span></label>
+                                        <label class="choice"><input type="radio" name="size" value="Not sure" checked><span>Not sure yet</span></label>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="style">How should it look and feel? <span class="optional">(optional)</span></label>
+                                    <span class="hint" id="style-hint">Colours, a mood (bold, calm, playful, professional), or what you don't want.</span>
+                                    <textarea id="style" name="style" aria-describedby="style-hint" maxlength="3000"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label for="links">Websites you like, or your current website and social pages <span class="optional">(optional)</span></label>
+                                    <span class="hint" id="links-hint">Paste links, one per line, and tell us what you like about them.</span>
+                                    <textarea id="links" name="links" aria-describedby="links-hint" maxlength="3000"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label for="images">Your logo, photos or sketches <span class="optional">(optional)</span></label>
+                                    <span class="hint" id="images-hint">Up to 3 images or PDFs, 5 MB in total.</span>
+                                    <input type="file" id="images" name="images" aria-describedby="images-hint" accept="image/*,application/pdf" multiple>
+                                </div>
+                                <div class="field" role="radiogroup" aria-labelledby="domain-label">
+                                    <span class="label" id="domain-label">Do you have a domain name?</span>
+                                    <div class="choices">
+                                        <label class="choice"><input type="radio" name="domain" value="Yes"><span>Yes</span></label>
+                                        <label class="choice"><input type="radio" name="domain" value="No"><span>No</span></label>
+                                        <label class="choice"><input type="radio" name="domain" value="Not sure" checked><span>Not sure</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="trap" aria-hidden="true">
+                            <label for="website">Leave this field empty</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="field check">
+                            <input type="checkbox" id="consent" name="consent" value="yes" required>
+                            <label for="consent" style="font-weight:400">It's fine for Diggi Media to use these details to make my concept and get in touch about it.
+                            We won't share them or add you to a mailing list.</label>
+                        </div>
+
+                        <div class="actions" style="margin-top:1.75rem">
+                            <button class="button" type="submit" id="submit">Send my brief</button>
+                        </div>
+                        <p class="status" id="status" role="alert" aria-live="polite"></p>
+                    </form>
+
+                    <div class="done" id="done" hidden tabindex="-1">
+                        <div class="tick" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </div>
+                        <h2>Thanks, we've got your brief</h2>
+                        <p>We will get to work on your concept and send it to you by email, usually within a week.
+                        If we have a question we will get in touch first.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap narrow">
+                <span class="eyebrow">Questions</span>
+                <h2>Good to know</h2>
+                <details>
+                    <summary>Is the concept really free?</summary>
+                    <p>Yes. You don't pay anything and you don't sign anything. If you don't want to go ahead, just let us know, or simply don't reply.</p>
+                </details>
+                <details>
+                    <summary>What will I get back?</summary>
+                    <p>A link to your concept, a real web page you can open on your phone and your computer, so you can see exactly how your website would look and work.</p>
+                </details>
+                <details>
+                    <summary>Can I ask for changes?</summary>
+                    <p>Of course. Tell us what you would like different and we will adjust the concept before you decide.</p>
+                </details>
+                <details>
+                    <summary>Why so cheap?</summary>
+                    <p>Because we keep it simple. A static site, without a content management system, logins or a shop, is quick for us to make, cheap to host and has nothing that needs constant updates. We pass that on to you.</p>
+                </details>
+                <details>
+                    <summary>What about the domain name?</summary>
+                    <p>The domain (like yourbusiness.co.uk) is yours and is not included in the price. Already have one? We'll connect it. Don't have one yet? We'll tell you how to get one, it usually costs around £10 a year.</p>
+                </details>
+                <details>
+                    <summary>What if I need more later?</summary>
+                    <p>Diggi Media also builds larger websites, web applications and mobile apps. Just ask.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; <span id="year">2026</span> Diggi Media &middot; <a id="footer-email" href="mailto:info@diggimedia.co.uk">info@diggimedia.co.uk</a>
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js');
+
+        // The same site is served on diggimedia.nl, .net and .co.uk; use the
+        // address that belongs to the domain being visited, .co.uk otherwise.
+        var contactEmail = (function () {
+            var host = location.hostname;
+            var domains = ['diggimedia.co.uk', 'diggimedia.net', 'diggimedia.nl'];
+            for (var i = 0; i < domains.length; i++) {
+                if (host === domains[i] || host.slice(-(domains[i].length + 1)) === '.' + domains[i]) {
+                    return 'info@' + domains[i];
+                }
+            }
+            return 'info@diggimedia.co.uk';
+        })();
+        (function () {
+            var link = document.getElementById('footer-email');
+            link.href = 'mailto:' + contactEmail;
+            link.textContent = contactEmail;
+            document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+
+        // Sends the brief without leaving the page. If that fails, offers the
+        // brief as a ready-made email instead, so nothing is lost.
+        (function () {
+            var form = document.getElementById('concept-form');
+            var status = document.getElementById('status');
+            var button = document.getElementById('submit');
+            var done = document.getElementById('done');
+            var MAX_FILES = 3, MAX_BYTES = 5 * 1024 * 1024;
+
+            function value(name) {
+                var el = form.elements[name];
+                return el ? (el.value || '').trim() : '';
+            }
+
+            function fail(message, withEmail) {
+                status.className = 'status error';
+                status.textContent = message;
+                if (withEmail) {
+                    var lines = [
+                        'Name: ' + value('name'),
+                        'Business: ' + value('business'),
+                        'Email: ' + value('email'),
+                        'Phone: ' + value('phone'),
+                        '', 'What the business does:', value('about'),
+                        '', 'What should be on the website:', value('content'),
+                        '', 'Size: ' + value('size'),
+                        '', 'Look and feel:', value('style'),
+                        '', 'Links:', value('links'),
+                        '', 'Domain name: ' + value('domain')
+                    ];
+                    var href = 'mailto:' + contactEmail +
+                        '?subject=' + encodeURIComponent('Free concept: ' + value('business')) +
+                        '&body=' + encodeURIComponent(lines.join('\n'));
+                    status.appendChild(document.createTextNode(' '));
+                    var a = document.createElement('a');
+                    a.href = href;
+                    a.textContent = 'Send it by email instead';
+                    status.appendChild(a);
+                    status.appendChild(document.createTextNode(' and attach any images yourself.'));
+                }
+            }
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                status.className = 'status';
+                status.textContent = '';
+
+                var required = ['name', 'business', 'email', 'about', 'content'];
+                for (var i = 0; i < required.length; i++) {
+                    var el = form.elements[required[i]];
+                    if (!el.value.trim()) {
+                        fail('Please fill in "' + form.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim() + '".');
+                        el.focus();
+                        return;
+                    }
+                }
+                if (!form.elements.email.checkValidity()) {
+                    fail('Please check your email address.');
+                    form.elements.email.focus();
+                    return;
+                }
+                var files = form.elements.images.files;
+                var total = 0;
+                for (var j = 0; j < files.length; j++) total += files[j].size;
+                if (files.length > MAX_FILES || total > MAX_BYTES) {
+                    fail('Please choose up to 3 files, 5 MB in total. You can also paste links to larger files.');
+                    form.elements.images.focus();
+                    return;
+                }
+                if (!form.elements.consent.checked) {
+                    fail('Please tick the box so we may use your details for your concept.');
+                    form.elements.consent.focus();
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = 'Sending…';
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                }).then(function (response) {
+                    return response.json().catch(function () { return {}; }).then(function (data) {
+                        if (!response.ok) throw data;
+                    });
+                }).then(function () {
+                    form.hidden = true;
+                    done.hidden = false;
+                    done.focus();
+                }).catch(function (data) {
+                    var message = (data && data.error) || 'Sorry, something went wrong sending your brief.';
+                    fail(message, !(data && data.field));
+                    if (data && data.field && form.elements[data.field]) form.elements[data.field].focus();
+                }).then(function () {
+                    button.disabled = false;
+                    button.textContent = 'Send my brief';
+                });
+            });
+        })();
+
+        // Sections fade in as they scroll into view.
+        (function () {
+            var items = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(function (el) { el.classList.add('shown'); });
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('shown');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            items.forEach(function (el) { observer.observe(el); });
+        })();
+    </script>
+</body>
+</html>
