@@ -1,0 +1,26 @@
+# Configuration for the Cloudflare Pages project "diggimedia". With this file
+# in the repository, its bindings and variables are the project's: the
+# dashboard shows them read-only. Secrets stay in the dashboard
+# (TURNSTILE_SECRET, copied from Infisical /diggimedia/website/turnstileSecret).
+#
+# The ids below come from Tirzono/infrastructure, cloudflare-diggimedia-concepts.tf
+# (`terraform output diggimedia_concepts`). None of them is a secret.
+name = "diggimedia"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Briefs from /free-concept/.
+[[d1_databases]]
+binding = "DB"
+database_name = "diggimedia-concepts"
+database_id = "FILL-IN-AFTER-INFRASTRUCTURE-APPLY"
+
+# Images and PDFs sent with a brief.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "diggimedia-concepts"
+
+[vars]
+TURNSTILE_SITEKEY = ""
+ACCESS_TEAM_DOMAIN = "diggimedia.cloudflareaccess.com"
+ACCESS_AUD = ""

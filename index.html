@@ -132,6 +132,19 @@
             box-shadow: 0 0.75rem 2rem rgba(168, 137, 10, 0.35);
         }
 
+        .offer {
+            margin: 1.5rem 0 0;
+            animation: rise 1s 0.6s ease-out both;
+        }
+        .offer a {
+            color: var(--gold-dark);
+            font-weight: 600;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+        .offer a:hover, .offer a:focus-visible { color: var(--grey); }
+        .card .more { display: inline-block; margin-top: 0.75rem; color: var(--gold-dark); font-weight: 600; }
+
         /* Services */
         section { padding: 5rem 0; }
         .eyebrow {
@@ -276,6 +289,7 @@
             Whether you need a fresh website, an application to run part of your business, or an app
             in the App Store and Google Play, we take it from first idea to launch, and look after it afterwards.</p>
             <a class="button" href="#contact">Start a project</a>
+            <p class="offer"><a href="/free-concept/">New: get a free website concept for your business &rarr;</a></p>
         </div>
     </header>
 
@@ -292,6 +306,7 @@
                         <h3>Websites</h3>
                         <p>Fast, clean websites that work well on every screen size and are easy to keep up to date,
                         from a single page to a full company site.</p>
+                        <a class="more" href="/free-concept/">Get a free concept &rarr;</a>
                     </article>
                     <article class="card reveal">
                         <div class="icon" aria-hidden="true">
