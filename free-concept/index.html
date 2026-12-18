@@ -515,14 +515,14 @@
                                     <textarea id="style" name="style" aria-describedby="style-hint" maxlength="3000"></textarea>
                                 </div>
                                 <div class="field">
-                                    <label for="links">Websites you like, or your current website and social pages <span class="optional">(optional)</span></label>
-                                    <span class="hint" id="links-hint">Paste links, one per line, and tell us what you like about them.</span>
+                                    <label for="links">Your social media, current website, or websites you like <span class="optional">(optional)</span></label>
+                                    <span class="hint" id="links-hint">Paste links, one per line. Your Instagram or Facebook page is a great start: we can often use your photos and logo from there.</span>
                                     <textarea id="links" name="links" aria-describedby="links-hint" maxlength="3000"></textarea>
                                 </div>
                                 <div class="field">
-                                    <label for="images">Your logo, photos or sketches <span class="optional">(optional)</span></label>
-                                    <span class="hint" id="images-hint">Up to 3 images or PDFs, 5 MB in total.</span>
-                                    <input type="file" id="images" name="images" aria-describedby="images-hint" accept="image/*,application/pdf" multiple>
+                                    <label for="images">Your logo or a few photos <span class="optional">(optional)</span></label>
+                                    <span class="hint" id="images-hint">Up to 3 images (JPEG, PNG, WebP or GIF). Large photos are made smaller before sending.</span>
+                                    <input type="file" id="images" name="images" aria-describedby="images-hint" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
                                 </div>
                                 <div class="field" role="radiogroup" aria-labelledby="domain-label">
                                     <span class="label" id="domain-label">Do you have a domain name?</span>
@@ -646,7 +646,39 @@
             var status = document.getElementById('status');
             var button = document.getElementById('submit');
             var done = document.getElementById('done');
-            var MAX_FILES = 3, MAX_BYTES = 5 * 1024 * 1024;
+            var MAX_FILES = 3, MAX_BYTES = 5 * 1024 * 1024, MAX_SIDE = 2000;
+
+            // Photos straight off a phone are often several MB. Anything big is
+            // redrawn at most 2000 px wide or high, as JPEG (PNG for a PNG, to
+            // keep a logo's transparency). If that fails, the file goes as it is.
+            function shrink(file) {
+                if (file.size < 600 * 1024 || file.type === 'image/gif' || !window.createImageBitmap) return Promise.resolve(file);
+                return createImageBitmap(file).then(function (bitmap) {
+                    var scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+                    var canvas = document.createElement('canvas');
+                    canvas.width = Math.round(bitmap.width * scale);
+                    canvas.height = Math.round(bitmap.height * scale);
+                    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    var type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                    return new Promise(function (resolve) {
+                        canvas.toBlob(function (blob) {
+                            if (!blob || blob.size >= file.size) return resolve(file);
+                            var name = file.name.replace(/\.[^.]*$/, '') + (type === 'image/png' ? '.png' : '.jpg');
+                            resolve(new File([blob], name, { type: type }));
+                        }, type, 0.85);
+                    });
+                }).catch(function () { return file; });
+            }
+
+            function prepare() {
+                var body = new FormData(form);
+                var files = Array.prototype.slice.call(form.elements.images.files);
+                body.delete('images');
+                return Promise.all(files.map(shrink)).then(function (shrunk) {
+                    shrunk.forEach(function (file) { body.append('images', file); });
+                    return body;
+                });
+            }
 
             function value(name) {
                 var el = form.elements[name];
@@ -703,8 +735,8 @@
                 var files = form.elements.images.files;
                 var total = 0;
                 for (var j = 0; j < files.length; j++) total += files[j].size;
-                if (files.length > MAX_FILES || total > MAX_BYTES) {
-                    fail('Please choose up to 3 files, 5 MB in total. You can also paste links to larger files.');
+                if (files.length > MAX_FILES || total > 4 * MAX_BYTES) {
+                    fail('Please choose up to 3 images. You can also paste links to them instead.');
                     form.elements.images.focus();
                     return;
                 }
@@ -716,10 +748,12 @@
 
                 button.disabled = true;
                 button.textContent = 'Sending…';
-                fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'Accept': 'application/json' }
+                prepare().then(function (body) {
+                    return fetch(form.action, {
+                        method: 'POST',
+                        body: body,
+                        headers: { 'Accept': 'application/json' }
+                    });
                 }).then(function (response) {
                     return response.json().catch(function () { return {}; }).then(function (data) {
                         if (!response.ok) throw data;
